@@ -9,6 +9,7 @@ import (
 	"strconv"
 
 	"github.com/dhruvit-r/dhruvit-mcp/internal/logrotate"
+	"github.com/dhruvit-r/dhruvit-mcp/tools/concept2"
 	"github.com/dhruvit-r/dhruvit-mcp/tools/domain"
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 )
@@ -21,6 +22,7 @@ func main() {
 		Version: "0.1.0",
 	}, nil)
 
+	concept2.Register(server)
 	domain.Register(server)
 
 	transport := os.Getenv("MCP_TRANSPORT")
